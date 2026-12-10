@@ -1,0 +1,5 @@
+yfinance
+langchain-openai
+python-dotenv
+selenium
+webdriver-manager
