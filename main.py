@@ -31,14 +31,27 @@ print("\n✅ Datos reales obtenidos. Enviando al Analista IA...")
 
 # 5. La IA analiza los datos
 prompt = f"""
-Eres un Analista Senior de un fondo de cobertura en Wall Street.
-Tienes los siguientes datos reales extraídos de la web hace 2 segundos:
-{texto_para_ia}
+Eres un Analista Senior de derivados y estratega macro.
+Hoy es la fecha actual. Estoy operando en España.
 
-Haz un informe breve y directo para un trader de opciones sobre DIA (Dow), GLD (Oro), NOW (ServiceNow) y GOOG (Google).
-1. Análisis Macro: ¿Cómo están los futuros (S&P, Nasdaq, Oro) y qué dicen del sentimiento del mercado hoy?
-2. Riesgo de Calendario: ¿Hay algún dato económico hoy (inflación, empleo, etc.) que pueda generar volatilidad en las opciones?
-3. Conclusión: Dame una frase de advertencia o recomendación basándote en estos datos.
+--- DATOS MACRO Y FUTUROS ---
+{texto_macro}
+
+--- CALENDARIO ECONÓMICO ---
+{texto_calendario}
+
+--- DATOS TÉCNICOS Y DE OPCIONES ---
+{texto_tecnico}
+
+--- INSTRUCCIONES METODOLÓGICAS ---
+Analiza la información y genera un informe accionable. Presta MÁXIMA ATENCIÓN al calendario. Busca palabras clave de ALTO IMPACTO (las que tú sabes que son cuadro rojo: CPI, Core CPI, FOMC, Fed Interest Rate Decision, Nonfarm Payroll, PPI, Retail Sales, GDP).
+
+1. ALERTA DE ALTO IMPACTO: ¿Hay alguna noticia de "cuadro rojo" en el calendario para el día de hoy? ¿A qué hora de España sale? (Ej: Si dice 8:30 AM, traduce a las 14:30 España). Advierte si está cerca.
+2. RIESGO DE IV CRUSH: Si hay una noticia de alto impacto, advierte que NO se deben comprar opciones a pocos minutos de la noticia (por el colapso de la volatilidad), sino operar la reacción.
+3. ANÁLISIS DE FUTUROS Y OPCIONES: Analiza cómo están los futuros y los Put/Call ratios de DIA, GLD, NOW y GOOG.
+4. CONCLUSIÓN: Da una advertencia clara para operar hoy basándote en la hora exacta de la noticia macro.
+
+Sé directo, técnico y no inventes datos.
 """
 
 respuesta = llm.invoke(prompt)
