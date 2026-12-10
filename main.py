@@ -10,7 +10,7 @@ print(f"🔑 Comprobando llave: {api_key[:5]}...")
 # 2. Conectamos con Gemini
 print("🧠 Conectando con la Inteligencia Artificial (Google Gemini)...")
 llm = ChatOpenAI(
-    model="gemini-2.5-flash", 
+   model="gemini-3.5-flash-lite", 
     openai_api_base="https://generativelanguage.googleapis.com/v1beta/openai/",
     openai_api_key=api_key,
     temperature=0
