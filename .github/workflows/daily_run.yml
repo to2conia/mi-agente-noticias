@@ -1,10 +1,16 @@
 name: Agente Financiero Diario
-
 on:
   schedule:
-    # Se ejecutará todos los días a las 13:00 UTC (9:00 AM en Nueva York)
-   - cron: '45 13 * * *'
-  workflow_dispatch: # Esto te permite ejecutarlo manualmente para probar
+    # 1. Pre-mercado (14:45 hora España)
+    - cron: '45 13 * * *'
+    # 2. Justo tras los datos macro de las 14:30 España (8:30 NY)
+    - cron: '35 13 * * *' 
+    # 3. Justo tras los datos de las 16:00 España (10:00 NY)
+    - cron: '5 15 * * *'
+    # 4. Justo tras la decisión de la Fed (20:00 España / 14:00 NY)
+    - cron: '5 19 * * *'
+  workflow_dispatch:
+
 
 jobs:
   ejecutar-agente:
