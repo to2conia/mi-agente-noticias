@@ -4,7 +4,7 @@ from scraper import obtener_datos_finviz
 from tech_data import obtener_datos_tecnicos
 
 # 1. Tu llave de Google
-api_key = "PEGA_TU_CLAVE_AQUI"
+api_key = os.getenv("GEMINI_API_KEY")
 print(f"🔑 Comprobando llave: {api_key[:5]}...")
 
 # 2. Conectamos con Gemini
