@@ -3,7 +3,7 @@ name: Agente Financiero Diario
 on:
   schedule:
     # Se ejecutará todos los días a las 13:00 UTC (9:00 AM en Nueva York)
-    - cron: '0 13 * * *'
+   - cron: '45 13 * * *'
   workflow_dispatch: # Esto te permite ejecutarlo manualmente para probar
 
 jobs:
