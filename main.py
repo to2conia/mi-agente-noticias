@@ -3,7 +3,7 @@ from langchain_openai import ChatOpenAI
 from scraper import obtener_datos_finviz
 
 # 1. Tu llave de Google
-api_key = "AIzaSyDTVOl_yd_u4kmALbSOpF44XvZ_JENuXi8"
+api_key = os.getenv("GEMINI_API_KEY")
 
 print(f"🔑 Comprobando llave: {api_key[:5]}...")
 
